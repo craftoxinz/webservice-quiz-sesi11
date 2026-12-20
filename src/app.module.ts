@@ -4,6 +4,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { appConfig, databaseConfig } from './config/index.js';
+import { RecipesModule } from './recipes/recipes.module.js';
 
 @Module({
   imports: [
@@ -15,8 +16,10 @@ import { appConfig, databaseConfig } from './config/index.js';
       inject: [databaseConfig.KEY],
       useFactory: (dbConfig: ConfigType<typeof databaseConfig>) => ({
         uri: dbConfig.uri,
+        dbName: dbConfig.dbName,
       }),
     }),
+    RecipesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
