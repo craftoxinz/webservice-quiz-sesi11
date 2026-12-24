@@ -23,43 +23,10 @@
   ],
   "item": [
     {
-      "name": "App",
+      "name": "Recipes - CRUD",
       "item": [
         {
-          "name": "GET /api — Root",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status code is 200', () => {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test('Returns Hello World!', () => {",
-                  "  pm.expect(pm.response.text()).to.eql('Hello World!');",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api",
-              "host": ["{{baseUrl}}"],
-              "path": ["api"]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Recipes — CRUD (Happy Path)",
-      "item": [
-        {
-          "name": "POST /api/recipes — Create Valid (Nasi Goreng RCP-001)",
+          "name": "1. POST /api/recipes - Create Valid (Nasi Goreng RCP-001)",
           "event": [
             {
               "listen": "test",
@@ -116,7 +83,7 @@
           }
         },
         {
-          "name": "GET /api/recipes — Find All",
+          "name": "2. GET /api/recipes - Find All",
           "event": [
             {
               "listen": "test",
@@ -151,7 +118,7 @@
           }
         },
         {
-          "name": "GET /api/recipes/:id — Find One",
+          "name": "3. GET /api/recipes/:id - Find One",
           "event": [
             {
               "listen": "test",
@@ -182,7 +149,7 @@
           }
         },
         {
-          "name": "PUT /api/recipes/:id — Replace Full",
+          "name": "4. PUT /api/recipes/:id - Replace Full",
           "event": [
             {
               "listen": "test",
@@ -230,7 +197,7 @@
           }
         },
         {
-          "name": "PATCH /api/recipes/:id — Update Partial",
+          "name": "5. PATCH /api/recipes/:id - Update Partial",
           "event": [
             {
               "listen": "test",
@@ -276,7 +243,7 @@
           }
         },
         {
-          "name": "DELETE /api/recipes/:id — Remove (204 No Content)",
+          "name": "6. DELETE /api/recipes/:id - Remove (204 No Content)",
           "event": [
             {
               "listen": "test",
@@ -303,10 +270,10 @@
       ]
     },
     {
-      "name": "Recipes — Validation & Error Scenarios",
+      "name": "Recipes - Validation & Error Scenarios",
       "item": [
         {
-          "name": "POST /api/recipes — Invalid (servings: -5)",
+          "name": "1. POST /api/recipes - Invalid (servings: -5)",
           "event": [
             {
               "listen": "test",
@@ -345,7 +312,7 @@
           }
         },
         {
-          "name": "POST /api/recipes — Invalid (Missing Required Fields)",
+          "name": "2. POST /api/recipes - Invalid (Missing Required Fields)",
           "event": [
             {
               "listen": "test",
@@ -384,7 +351,7 @@
           }
         },
         {
-          "name": "POST /api/recipes — Invalid (Wrong code Format)",
+          "name": "3. POST /api/recipes - Invalid (Wrong code Format)",
           "event": [
             {
               "listen": "test",
@@ -423,7 +390,7 @@
           }
         },
         {
-          "name": "POST /api/recipes — Invalid (instructions: null)",
+          "name": "4. POST /api/recipes - Invalid (instructions: null)",
           "event": [
             {
               "listen": "test",
@@ -462,7 +429,7 @@
           }
         },
         {
-          "name": "POST /api/recipes — Invalid (Unknown Field)",
+          "name": "5. POST /api/recipes - Invalid (Unknown Field)",
           "event": [
             {
               "listen": "test",
@@ -501,7 +468,7 @@
           }
         },
         {
-          "name": "POST /api/recipes — Duplicate code (409 Conflict)",
+          "name": "6. POST /api/recipes - Duplicate code (409 Conflict)",
           "event": [
             {
               "listen": "test",
@@ -540,7 +507,7 @@
           }
         },
         {
-          "name": "GET /api/recipes/:id — Invalid ObjectId (400)",
+          "name": "7. GET /api/recipes/:id - Invalid ObjectId (400)",
           "event": [
             {
               "listen": "test",
@@ -565,7 +532,7 @@
           }
         },
         {
-          "name": "GET /api/recipes/:id — Not Found (404)",
+          "name": "8. GET /api/recipes/:id - Not Found (404)",
           "event": [
             {
               "listen": "test",
@@ -590,7 +557,7 @@
           }
         },
         {
-          "name": "PUT /api/recipes/:id — Incomplete Payload (400)",
+          "name": "9. PUT /api/recipes/:id - Incomplete Payload (400)",
           "event": [
             {
               "listen": "test",
@@ -629,7 +596,7 @@
           }
         },
         {
-          "name": "PUT /api/recipes/:id — Not Found (404)",
+          "name": "10. PUT /api/recipes/:id - Not Found (404)",
           "event": [
             {
               "listen": "test",
@@ -668,7 +635,7 @@
           }
         },
         {
-          "name": "PATCH /api/recipes/:id — Invalid (instructions: null) (400)",
+          "name": "11. PATCH /api/recipes/:id - Invalid (instructions: null) (400)",
           "event": [
             {
               "listen": "test",
@@ -707,7 +674,7 @@
           }
         },
         {
-          "name": "PATCH /api/recipes/:id — Not Found (404)",
+          "name": "12. PATCH /api/recipes/:id - Not Found (404)",
           "event": [
             {
               "listen": "test",
@@ -746,7 +713,7 @@
           }
         },
         {
-          "name": "DELETE /api/recipes/:id — Invalid ObjectId (400)",
+          "name": "13. DELETE /api/recipes/:id - Invalid ObjectId (400)",
           "event": [
             {
               "listen": "test",
@@ -771,7 +738,7 @@
           }
         },
         {
-          "name": "DELETE /api/recipes/:id — Not Found (404)",
+          "name": "14. DELETE /api/recipes/:id - Not Found (404)",
           "event": [
             {
               "listen": "test",
